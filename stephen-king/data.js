@@ -43,12 +43,12 @@ const BOOKS = [
   },
   {
     id: "shining", title: "The Shining", year: 1977, genre: "horror",
-    blurb: "Isolation, a haunted hotel and a family in crisis. You've already visited the Overlook.",
+    blurb: "Isolation, a haunted hotel and a family in crisis. One winter at the Overlook Hotel is plenty.",
     links: { doctor: "Direct sequel" },
   },
   {
     id: "doctor", title: "Doctor Sleep", year: 2013, genre: "horror", suggested: true,
-    blurb: "The direct sequel to The Shining, following an adult Danny Torrance. An especially natural next read for you.",
+    blurb: "The direct sequel to The Shining, following an adult Danny Torrance. Best read once you've been to the Overlook.",
   },
   {
     id: "pet", title: "Pet Sematary", year: 1983, genre: "horror",

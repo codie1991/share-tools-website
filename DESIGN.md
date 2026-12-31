@@ -219,6 +219,10 @@ The clearest expression of "The Field Guide." Collapsible principle cards, each 
 ### Signature Component — Radar Tool
 Interactive SVG radar charts (square viewBox so rings stay circular) with concentric rings, 8 axes, a filled user polygon in the tool accent, and dashed reference polygons for archetypes. Decorative snapshot versions appear inside homepage card previews.
 
+## Personal Tools
+
+Personal tools sit in their own homepage section and may have their own visual world; the rules in this document cover the engineering tools and the homepage. The Stephen King tracker (`/stephen-king/`) is deliberately dark, uses IM Fell English with Literata, and uses genre colours (set in its `data.js`) as its main navigation signal.
+
 ## Do's and Don'ts
 
 ### Do:

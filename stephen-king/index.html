@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0C0D10">
+  <title>The Constant Reader — Stephen King Reading Tracker</title>
+  <meta name="description" content="Reading paths through Stephen King's books. Follow a series, browse by genre and keep track of what you've read.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>All roads lead to King.</h1>
+        <p class="hero-intro">Follow an arrow, stay within a genre, or choose your next nightmare. Pick up any book for a spoiler-free note, and mark it off when you've finished.</p>
+      </div>
+      <p class="tally"><strong id="read-count"></strong> of <span id="total-count"></span> read</p>
+    </div>
+    <!-- every book in order of publication; a spine lights up once it's read -->
+    <div class="spines" id="spines" role="progressbar" aria-label="Books read" aria-valuemin="0"></div>
+    <div class="spine-years" id="spine-years" aria-hidden="true"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="genres" id="genres" role="group" aria-label="Filter by genre"></div>
+    <div class="tools">
+      <button class="btn" id="suggested" type="button" aria-pressed="false">Suggested next</button>
+      <input id="search" type="search" placeholder="Search titles" aria-label="Search titles" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="contents" aria-labelledby="contents-title">
+      <h2 id="contents-title">Reading paths</h2>
+      <div id="contents"></div>
+    </nav>
+
+    <main>
+      <ul class="key" aria-label="What the arrows mean">
+        <li><i class="wire direct"></i>Next in series</li>
+        <li><i class="wire shared"></i>Shared universe</li>
+        <li><i class="wire theme"></i>Similar or optional</li>
+      </ul>
+      <div id="shelves"></div>
+      <div class="empty" id="empty" hidden>
+        <p>Nothing on these shelves matches.</p>
+        <button class="btn" id="clear" type="button">Show every book</button>
+      </div>
+      <footer>
+        <p>A curated map, not a complete bibliography. Colours show each book's dominant genre, though many cross over. Your progress is saved in this browser only.</p>
+        <div class="footer-actions">
+          <button class="btn" id="copy" type="button">Copy my progress</button>
+          <button class="btn" id="reset" type="button">Reset progress</button>
+          <span id="status" role="status"></span>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="page" id="page" aria-label="Selected book" tabindex="-1"></aside>
+  </div>
+
+  <noscript><p class="empty">This reading tracker needs JavaScript to run.</p></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -102,6 +102,29 @@
       gap: 24px;
     }
 
+    /* ── PERSONAL TOOLS ───────────────────────────────────────── */
+    .section-head {
+      max-width: 980px;
+      margin: 0 auto 24px;
+      padding: 40px 24px 0;
+    }
+
+    .section-head h2 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin-top: 6px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .section-head + .tools { margin-top: 0; }
+
     /* ── CARD ─────────────────────────────────────────────────── */
     .card {
       background: var(--bg-card);
@@ -252,7 +275,8 @@
   </header>
 
   <!-- ── TOOL CARDS ─────────────────────────────────────────────── -->
-  <main class="tools">
+  <main>
+  <div class="tools">
 
     <!-- Junior & Intermediate Growth Radar -->
     <a class="card" href="/growth-framework/">
@@ -582,6 +606,55 @@
         </div>
       </div>
     </a>
+
+  </div>
+
+  <!-- ── PERSONAL TOOLS ─────────────────────────────────────────── -->
+  <section aria-labelledby="personal-tools">
+    <div class="section-head">
+      <h2 id="personal-tools">Personal Tools</h2>
+      <p>Things I've built for life outside work.</p>
+    </div>
+    <div class="tools">
+
+      <!-- Stephen King Reading Tracker -->
+      <a class="card" href="/stephen-king/">
+
+        <div class="card-preview">
+          <div class="card-preview-bg" style="background: linear-gradient(135deg, #3A1518 0%, #0C0D10 70%);">
+            <!-- decorative: a shelf of spines in the tracker's genre colours, read ones lit -->
+            <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g opacity="1"><rect x="62" y="104" width="30" height="196" rx="2" fill="#E5534F"/><rect x="62" y="126" width="30" height="3" fill="#0C0D10" opacity="0.45"/><rect x="62" y="270" width="30" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <g opacity="0.38"><rect x="94" y="132" width="24" height="168" rx="2" fill="#4FB0E0"/><rect x="94" y="154" width="24" height="3" fill="#0C0D10" opacity="0.45"/><rect x="94" y="270" width="24" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <g opacity="1"><rect x="120" y="86" width="36" height="214" rx="2" fill="#E8AE45"/><rect x="120" y="108" width="36" height="3" fill="#0C0D10" opacity="0.45"/><rect x="120" y="270" width="36" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <g opacity="0.38"><rect x="158" y="118" width="26" height="182" rx="2" fill="#E5534F"/><rect x="158" y="140" width="26" height="3" fill="#0C0D10" opacity="0.45"/><rect x="158" y="270" width="26" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <g opacity="1"><rect x="186" y="96" width="30" height="204" rx="2" fill="#A987E6"/><rect x="186" y="118" width="30" height="3" fill="#0C0D10" opacity="0.45"/><rect x="186" y="270" width="30" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <g opacity="0.38"><rect x="218" y="140" width="24" height="160" rx="2" fill="#5DBB84"/><rect x="218" y="162" width="24" height="3" fill="#0C0D10" opacity="0.45"/><rect x="218" y="270" width="24" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <g opacity="0.38"><rect x="244" y="110" width="28" height="190" rx="2" fill="#E8AE45"/><rect x="244" y="132" width="28" height="3" fill="#0C0D10" opacity="0.45"/><rect x="244" y="270" width="28" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <g opacity="1"><rect x="274" y="92" width="32" height="208" rx="2" fill="#CDBBA8"/><rect x="274" y="114" width="32" height="3" fill="#0C0D10" opacity="0.45"/><rect x="274" y="270" width="32" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <g opacity="1"><rect x="308" y="124" width="36" height="176" rx="2" fill="#E5534F"/><rect x="308" y="146" width="36" height="3" fill="#0C0D10" opacity="0.45"/><rect x="308" y="270" width="36" height="3" fill="#0C0D10" opacity="0.45"/></g>
+              <rect x="40" y="300" width="320" height="8" fill="#4A3B31"/>
+            </svg>
+          </div>
+          <div class="card-preview-label">Reading Tracker</div>
+          <div class="card-preview-cta">Open tool →</div>
+        </div>
+
+        <div class="card-body">
+          <div class="card-title">The Constant Reader</div>
+          <p class="card-desc">
+            A map of Stephen King's books. Follow a reading path, browse by genre,
+            see how the stories connect, and keep track of what's been read.
+          </p>
+          <div class="card-tags">
+            <span class="tag" style="--tag-bg:#FBE9E8;--tag-text:#8E1720;">Reading</span>
+            <span class="tag" style="--tag-bg:#FBE9E8;--tag-text:#8E1720;">Stephen King</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
 
   </main>
 

@@ -27,6 +27,7 @@ Free, no-friction, single-purpose interactive tools that live at a stable sharea
 ## Capabilities and Constraints
 
 - **Existing tools:** Junior & Intermediate Growth Radar (`/growth-framework/`), Senior Engineer Growth Radar (`/senior-growth-framework/`), and Behaviour Principles (`/behaviour-principles/`).
+- **Personal tools:** a separate homepage section for tools unrelated to engineering, starting with the Stephen King reading tracker (`/stephen-king/`). Its content lives in `stephen-king/data.js`, with instructions for adding books at the top.
 - **Shared assets:** radar tools use `shared/radar.css` and `shared/radar.js`; per-tool `theme.css` / `data.js` supply content and accents.
 - **Stack constraint (from incumbent codebase):** static HTML, CSS, and vanilla JS with no build step or framework, deployed via GitHub Pages with a `CNAME` for `share.codie.co.nz`. Inter is loaded from Google Fonts. New tools should stay self-contained and buildless unless the user decides otherwise.
 - **No backend:** no server, database, accounts, or persistence beyond what a single page can do client-side.

@@ -223,6 +223,8 @@ Interactive SVG radar charts (square viewBox so rings stay circular) with concen
 
 Personal tools sit in their own homepage section and may have their own visual world; the rules in this document cover the engineering tools and the homepage. The Stephen King tracker (`/stephen-king/`) is deliberately dark, uses IM Fell English with Literata, and uses genre colours (set in its `data.js`) as its main navigation signal.
 
+The Terry Pratchett tracker (`/terry-pratchett/`) shares the King tracker's behaviour but not its look: a warm, slightly ramshackle library with a marigold hero, oak shelves, cloth covers carrying pasted-on paper labels, and a ruled catalogue card for the selected book. It uses Grenze with Alegreya. Its eight colours (set in its `data.js`) mark strands rather than genres, and every cover also prints its strand's name, so colour is never the only signal. All text sits on paper-coloured labels, which lets the strand colours stay bright without costing contrast. Humour belongs in descriptions and the odd footnote, never in buttons or labels.
+
 ## Do's and Don'ts
 
 ### Do:

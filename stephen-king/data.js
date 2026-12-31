@@ -1,5 +1,5 @@
 /* Stephen King reading tracker: all the content lives in this file.
- * app.js draws whatever is here, so a new book never needs a code change.
+ * shared/reading-tracker.js draws whatever is here, so a new book never needs a code change.
  *
  * ADDING A NEW BOOK
  *   1. Copy an entry in BOOKS and fill it in:

@@ -1,8 +1,21 @@
-/* Stephen King reading tracker: behaviour only. Books, genres and paths are in data.js. */
-(() => {
-  "use strict";
+/* Reading tracker: behaviour only, shared by every author's page.
+ *
+ * Each page supplies its own index.html (the element ids used below), theme.css
+ * and data.js (documented there), then calls startReadingTracker with:
+ *   storageKey       where progress is saved. Never change it once published.
+ *   progressHeading  first line of the copied progress
+ *   downloadName     file name used when the clipboard isn't available
+ *   categories       the colour-coded groups, as [{ id, name, color }]
+ *   categoryField    the book field holding a category id, e.g. "genre"
+ *   books, paths     the content
+ *   startingRead     optional; book ids already read on a first visit
+ *
+ * Whatever a page calls its categories, their markup uses the "genre" ids and classes.
+ */
+"use strict";
 
-  const STORAGE_KEY = "stephen-king-reader-v1";
+function startReadingTracker({ storageKey, progressHeading, downloadName, categories: categoryList,
+  categoryField, books: bookList, paths: pathList, startingRead = [] }) {
   const LINK_TYPES = ["direct", "shared", "theme"];
   const $ = id => document.getElementById(id);
 
@@ -21,12 +34,13 @@
 
   /* ── Read the data, skipping anything mistyped ─────────────── */
   const problem = message => console.warn(`data.js: ${message}`);
-  const genres = new Map(GENRES.map(g => [g.id, g]));
+  const categories = new Map(categoryList.map(c => [c.id, c]));
   const books = new Map();
-  for (const book of BOOKS) {
+  for (const book of bookList) {
+    const category = categories.get(book[categoryField]);
     if (books.has(book.id)) problem(`two books share the id "${book.id}"; using the first`);
-    else if (!genres.has(book.genre)) problem(`"${book.id}" has an unknown genre "${book.genre}"`);
-    else books.set(book.id, { ...book, color: genres.get(book.genre).color, related: new Map() });
+    else if (!category) problem(`"${book.id}" has an unknown ${categoryField} "${book[categoryField]}"`);
+    else books.set(book.id, { ...book, category, color: category.color, related: new Map() });
   }
   // Links are written once in the data and shown on both books.
   for (const book of books.values()) {
@@ -37,7 +51,7 @@
       if (!other.related.has(book.id)) other.related.set(book.id, why);
     }
   }
-  const paths = PATHS.map(path => ({
+  const paths = pathList.map(path => ({
     ...path,
     steps: path.steps.filter(step => {
       if (!books.has(step.book)) problem(`path "${path.id}" includes unknown book "${step.book}"`);
@@ -52,17 +66,17 @@
   }
 
   /* ── State ─────────────────────────────────────────────────── */
-  const firstVisit = () => new Set(STARTING_READ.filter(id => books.has(id)));
+  const firstVisit = () => new Set(startingRead.filter(id => books.has(id)));
   function load() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      const saved = JSON.parse(localStorage.getItem(storageKey));
       if (Array.isArray(saved?.read)) return new Set(saved.read.filter(id => books.has(id)));
     } catch { /* unavailable or unreadable: start fresh */ }
     return firstVisit();
   }
   function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ read: [...read] }));
+      localStorage.setItem(storageKey, JSON.stringify({ read: [...read] }));
       return true;
     } catch {
       $("status").textContent = "This browser is blocking storage, so progress will be lost when you leave.";
@@ -70,13 +84,13 @@
     }
   }
   let read = load();
-  const filter = { path: "all", genre: "all", term: "", suggested: false };
+  const filter = { path: "all", category: "all", term: "", suggested: false };
   const isSuggested = book => Boolean(book.suggested) && !read.has(book.id);
   let selected = [...books.values()].find(isSuggested) || books.values().next().value;
   let opener = null; // the cover to return focus to when the mobile page closes
 
   const matches = book =>
-    (filter.genre === "all" || book.genre === filter.genre) &&
+    (filter.category === "all" || book.category.id === filter.category) &&
     (!filter.term || book.title.toLowerCase().replace(/’/g, "'").includes(filter.term)) &&
     (!filter.suggested || isSuggested(book));
   const countRead = list => list.filter(id => read.has(id)).length;
@@ -92,14 +106,14 @@
   $("total-count").textContent = books.size;
   $("spines").setAttribute("aria-valuemax", books.size);
 
-  const genreButtons = GENRES.map(genre => {
-    const ids = [...books.values()].filter(b => b.genre === genre.id).map(b => b.id);
+  const categoryButtons = categoryList.map(category => {
+    const ids = [...books.values()].filter(b => b.category === category).map(b => b.id);
     const count = el("small");
-    const button = el("button", { class: "genre", type: "button", color: genre.color,
-      onclick: () => { filter.genre = filter.genre === genre.id ? "all" : genre.id; filter.suggested = false; update(true); } },
-      el("i"), genre.name, count);
+    const button = el("button", { class: "genre", type: "button", color: category.color,
+      onclick: () => { filter.category = filter.category === category.id ? "all" : category.id; filter.suggested = false; update(true); } },
+      el("i"), category.name, count);
     $("genres").append(button);
-    return { genre, ids, count, button };
+    return { category, ids, count, button };
   });
 
   const pathButtons = [{ id: "all", name: "All paths", steps: [] }, ...paths].map(path => {
@@ -119,7 +133,7 @@
       const cover = el("button", { class: "book", type: "button", color: book.color, onclick: () => select(book, cover) },
         el("b", {}, book.title),
         el("span", { class: "year" }, String(book.year)),
-        el("span", { class: "kind" }, genres.get(book.genre).name));
+        el("span", { class: "kind" }, book.category.name));
       covers.push({ book, path, cover });
       const item = el("li");
       if (i && step.link) {
@@ -143,9 +157,9 @@
     $("spines").setAttribute("aria-valuetext", `${read.size} of ${books.size} books read`);
     for (const spine of $("spines").children) spine.classList.toggle("read", read.has(spine.dataset.spine));
 
-    for (const { genre, ids, count, button } of genreButtons) {
+    for (const { category, ids, count, button } of categoryButtons) {
       count.textContent = `${countRead(ids)}/${ids.length}`;
-      button.setAttribute("aria-pressed", filter.genre === genre.id);
+      button.setAttribute("aria-pressed", filter.category === category.id);
     }
     for (const { path, count, button } of pathButtons) {
       if (path.id !== "all") count.textContent = `${countRead(path.steps.map(s => s.book))}/${path.steps.length}`;
@@ -158,7 +172,7 @@
       cover.classList.toggle("read", isRead);
       cover.classList.toggle("dim", !matches(book));
       cover.setAttribute("aria-pressed", book === selected);
-      cover.setAttribute("aria-label", `${book.title}, ${book.year}, ${genres.get(book.genre).name}${isRead ? ", read" : ""}`);
+      cover.setAttribute("aria-label", `${book.title}, ${book.year}, ${book.category.name}${isRead ? ", read" : ""}`);
     }
 
     let visible = 0;
@@ -188,7 +202,7 @@
       isRead ? "✓ Read" : "Mark as read");
     page.replaceChildren(
       el("button", { class: "close", type: "button", onclick: closePage }, "Close"),
-      el("div", { class: "kind", color: book.color }, el("i"), `${genres.get(book.genre).name}, ${book.year}`),
+      el("div", { class: "kind", color: book.color }, el("i"), `${book.category.name}, ${book.year}`),
       el("h2", {}, book.title),
       el("p", { class: "blurb" }, book.blurb),
       ...(isSuggested(book) ? [el("p", { class: "tip" }, "Suggested as a next read")] : []),
@@ -228,13 +242,17 @@
     update();
   }
   function clearFilters() {
-    Object.assign(filter, { path: "all", genre: "all", term: "", suggested: false });
+    Object.assign(filter, { path: "all", category: "all", term: "", suggested: false });
     $("search").value = "";
   }
   /** Follow a connection: make sure its cover is on show, then bring it into view. */
   function jumpTo(book) {
-    if (!matches(book) || !covers.some(c => c.book === book && (filter.path === "all" || filter.path === c.path.id))) clearFilters();
-    const { cover } = covers.find(c => c.book === book && (filter.path === "all" || filter.path === c.path.id));
+    const onShow = () => covers.filter(c => c.book === book && (filter.path === "all" || filter.path === c.path.id));
+    if (!matches(book) || !onShow().length) clearFilters();
+    // In several paths? Stay on the current one if possible, then prefer the book's own category.
+    const here = covers.find(c => c.cover === opener)?.path;
+    const { cover } = onShow().find(c => c.path === here)
+      || onShow().find(c => c.path[categoryField] === book.category.id) || onShow()[0];
     select(book, cover);
     if (!isSheet()) cover.focus({ preventScroll: true });
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -267,14 +285,14 @@
   };
   $("copy").onclick = async () => {
     const list = wanted => [...books.values()].filter(b => read.has(b.id) === wanted).map(b => `${wanted ? "✓" : "○"} ${b.title}`).join("\n");
-    const text = `Stephen King reading progress\nRead (${read.size}):\n${list(true)}\n\nStill to read:\n${list(false)}\n`;
+    const text = `${progressHeading}\nRead (${read.size}):\n${list(true)}\n\nStill to read:\n${list(false)}\n`;
     try {
       await navigator.clipboard.writeText(text);
       $("status").textContent = "Progress copied.";
     } catch {
       // No clipboard access: hand it over as a file instead.
       const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
-      el("a", { href: url, download: "stephen-king-reading-progress.txt" }).click();
+      el("a", { href: url, download: downloadName }).click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       $("status").textContent = "Couldn't reach the clipboard, so progress was saved as a text file.";
     }
@@ -284,8 +302,8 @@
   });
   // Keep other open tabs in step.
   window.addEventListener("storage", event => {
-    if (event.key === STORAGE_KEY || event.key === null) { read = load(); update(); }
+    if (event.key === storageKey || event.key === null) { read = load(); update(); }
   });
 
   update();
-})();
+}

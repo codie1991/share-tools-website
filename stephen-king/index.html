@@ -67,6 +67,18 @@
 
   <noscript><p class="empty">This reading tracker needs JavaScript to run.</p></noscript>
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="../shared/reading-tracker.js"></script>
+  <script>
+    startReadingTracker({
+      storageKey: "stephen-king-reader-v1", // readers' saved progress lives here: never change it
+      progressHeading: "Stephen King reading progress",
+      downloadName: "stephen-king-reading-progress.txt",
+      categories: GENRES,
+      categoryField: "genre",
+      books: BOOKS,
+      paths: PATHS,
+      startingRead: STARTING_READ,
+    });
+  </script>
 </body>
 </html>
